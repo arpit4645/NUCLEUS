@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Nucleus Consultant</title>
+  
+  <meta property="og:title" content="Nucleus Consultant" />
+  <meta property="og:description" content="We help young minds and growing businesses clarify purpose and turn dreams into reality." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .contact-grid {
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      gap: 80px;
+      padding: 60px 0;
+    }
+    @media (max-width: 980px) { .contact-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(32px, 4vw, 56px);
+    }
+    .form-card .field { margin-bottom: 20px; }
+    .form-card .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .form-card .field-row { grid-template-columns: 1fr; } }
+    .form-card button[type=submit] {
+      margin-top: 12px;
+      width: 100%;
+      padding: 18px;
+      border-radius: 999px;
+      background: var(--green-deep);
+      color: var(--paper);
+      font: inherit; font-weight: 500;
+      transition: background .3s, transform .3s;
+    }
+    .form-card button[type=submit]:hover { background: var(--green); transform: translateY(-2px); }
+
+    .info-block {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .info-block:first-child { border-top: 1px solid var(--line); }
+    .info-block .label {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+    }
+    .info-block .value {
+      font-family: var(--serif); font-size: 24px;
+      font-variation-settings: "SOFT" 30;
+    }
+    .info-block .value a { border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .info-block .value a:hover { border-color: var(--charcoal); }
+
+    .map-card {
+      margin-top: 48px;
+      background: var(--warm-white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    .map-card .pin {
+      position: absolute; left: 30%; top: 50%;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 8px rgba(232,181,71,.18), 0 0 0 18px rgba(232,181,71,.08);
+      animation: pinPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes pinPulse {
+      0%,100% { box-shadow: 0 0 0 8px rgba(232,181,71,.18), 0 0 0 18px rgba(232,181,71,.08); }
+      50% { box-shadow: 0 0 0 14px rgba(232,181,71,.10), 0 0 0 28px rgba(232,181,71,0); }
+    }
+    .map-card svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+    .map-card .meta {
+      position: absolute; left: 36px; bottom: 36px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    .check-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-top: 32px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 880px) { .check-row { grid-template-columns: 1fr 1fr; } }
+    .check {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 13px; color: var(--stone); line-height: 1.4;
+    }
+    .check::before {
+      content: "✓"; color: var(--green); font-weight: 700; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <img loading="eager" src="assets/logo.png" alt="Nucleus Logo" />
+    </a>
+        <div class="nav-links">
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="programs.html">Programs</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="blog.html">Blog</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="nav-cta">Book consult</a>
+    </div>
+    <button class="nav-burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Get in touch</p>
+      <h1 class="reveal" style="margin-top: 32px; transition-delay: .1s;">
+        Let’s Diagnose Your <em class="gold-word">Business</em>
+      </h1>
+      <p class="lead reveal" style="margin-top: 32px; transition-delay: .2s; max-width: 60ch; font-size: 24px;">
+        This is not a sales call. This is a clarity call.
+      </p>
+    </div>
+  </header>
+
+  <section class="wrap">
+    <div class="contact-grid">
+      <!-- Form -->
+      <form class="form-card reveal card-hover" id="contactForm" action="https://formspree.io/f/xrejpqlv" method="POST" onsubmit="submitForm(event)">
+        <p class="eyebrow" style="margin-bottom: 24px;">Diagnosis Form</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="n">Your Name</label>
+            <input id="n" name="name" type="text" required placeholder="Your Full Name" />
+          </div>
+          <div class="field">
+            <label for="e">Email Address</label>
+            <input id="e" name="email" type="email" required placeholder="you@email.com" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p">Phone Number</label>
+            <input id="p" name="phone" type="tel" required placeholder="+91 ..." />
+          </div>
+          <div class="field">
+            <label for="t">Team Size</label>
+            <select id="t" name="team_size">
+              <option>1-10</option>
+              <option>11-50</option>
+              <option>51-200</option>
+              <option>200+</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="b">Business Type</label>
+          <input id="b" name="business_type" type="text" placeholder="e.g. Agency, SaaS, Retail, Manufacturing" />
+        </div>
+        <div class="field">
+          <label for="m">Biggest Challenge</label>
+          <textarea id="m" name="message" rows="5" required placeholder="What is the #1 thing holding your business back right now?"></textarea>
+        </div>
+
+        <div class="check-row">
+          <div class="check">Reply within 24 hours</div>
+          <div class="check">No sales scripts</div>
+          <div class="check">Free 30-min call</div>
+        </div>
+
+        <button type="submit" id="submitBtn" style="margin-top: 32px;">Send note &nbsp;→</button>
+        <p id="formMsg" hidden style="margin-top: 16px; font-size: 14px; color: var(--green); text-align: center; font-weight: 500;">✓ Thank you! A consultant will reach out within 24 hours.</p>
+      </form>
+
+      <!-- Info -->
+      <aside class="reveal" style="transition-delay: .15s;">
+        <div class="info-block">
+          <div class="label">Phone</div>
+          <div class="value"><a href="tel:+918156076680">+91 8156 076 680</a></div>
+        </div>
+        <div class="info-block">
+          <div class="label">Email</div>
+          <div class="value"><a href="mailto:support@nucleusconsultant.com">support@nucleusconsultant.com</a></div>
+        </div>
+        <div class="info-block">
+          <div class="label">Office</div>
+          <div class="value" style="font-size: 18px; line-height: 1.4;">
+            811, International Finance Center (IFC),<br/>
+            Opp. Fire Station, VIP Road,<br/>
+            Vesu, Surat – 395007
+          </div>
+        </div>
+        <div class="info-block" style="border-bottom: 0;">
+          <div class="label">Hours</div>
+          <div class="value" style="font-size: 18px;">Mon–Sat &nbsp;·&nbsp; 10:00 – 19:00 IST</div>
+        </div>
+
+        <div class="map-card card-hover img-zoom" style="padding:0;overflow:hidden;">
+          <img loading="lazy" src="assets/contact_office.png" alt="Nucleus Consultant Office, Surat" style="width:100%;height:100%;object-fit:cover;" />
+          <div class="meta" style="z-index: 2;">VESU · SURAT · 21.14°N 72.78°E</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="spacer-lg"></div>
+      <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer-watermark">NUCLEUS</div>
+    <div class="wrap" style="position:relative; z-index:10;">
+      <div class="footer-top">
+        <h2 class="footer-tagline">Transforming <em class="gold-word">inner light</em><br>into outer impact.</h2>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo"><img loading="eager" src="assets/logo.png" alt="Nucleus Logo" style="height:38px; filter:brightness(0) invert(1); opacity:0.9; margin-bottom: 24px;" /></a>
+          <p class="muted" style="max-width:28ch; font-size:14px; line-height:1.7;">We help young minds and growing businesses clarify purpose and turn dreams into reality.</p>
+        </div>
+                <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Programs</h5>
+          <ul>
+            <li><a href="programs.html">Be Extraordinary</a></li>
+            <li><a href="programs.html">Business Excellence</a></li>
+            <li><a href="programs.html">Sales Mastery</a></li>
+            <li><a href="programs.html">Outbound Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+918156076680" data-set="phone" style="opacity:0.9;">+91 8156 076 680</a></li>
+            <li><a href="mailto:hello@nucleusconsultant.in" data-set="email" style="opacity:0.9;">hello@nucleusconsultant.in</a></li>
+            <li class="muted" style="margin-top:16px; font-size:13px; line-height:1.6;" data-set="address">811 IFC, Opp. Fire Station<br>VIP Road, Vesu, Surat – 395007</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 NUCLEUS CONSULTANT. ALL RIGHTS RESERVED.</div>
+        <div>SURAT, INDIA · TRANSFORMING INNER LIGHT</div>
+      </div>
+    </div>
+  </footer>
+    
+  <script src="assets/site.js"></script>
+  <script>
+    function submitForm(e) {
+      e.preventDefault();
+      var btn = document.getElementById('submitBtn');
+      var msg = document.getElementById('formMsg');
+      var form = document.getElementById('contactForm');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      var settings = {};
+      try { settings = JSON.parse(localStorage.getItem('nucleus_site_settings')) || {}; } catch(err) {}
+      var endpoint = settings.form || form.action;
+      var waNumber = settings.wa || '918156076680';
+
+      // Save to local storage for Admin panel immediately
+      var formData = new FormData(form);
+      try {
+        var leads = JSON.parse(localStorage.getItem('nucleus_leads') || '[]');
+        leads.unshift({
+          id: Date.now(),
+          date: new Date().toISOString(),
+          name: formData.get('name'),
+          email: formData.get('email'),
+          company: formData.get('company') || 'N/A',
+          role: formData.get('role') || 'N/A',
+          phone: formData.get('phone') || 'N/A',
+          interest: formData.get('interest') || 'N/A',
+          message: formData.get('message') || ''
+        });
+        localStorage.setItem('nucleus_leads', JSON.stringify(leads));
+      } catch(e) {}
+
+      // Simulate / actual Formspree fetch
+      fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      }).then(function(r) {
+        btn.style.display = 'none';
+        msg.innerHTML = '✓ Sent! Redirecting you to WhatsApp to connect with us instantly...';
+        msg.removeAttribute('hidden');
+        
+        // Redirect to WhatsApp
+        setTimeout(() => {
+          let text = "Hi Nucleus Team! I just submitted the form. My name is " + formData.get('name');
+          window.location.href = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text);
+        }, 2000);
+
+      }).catch(function(e) { 
+        // Auto-Generate WhatsApp Message
+        var fd = new FormData(form);
+        var waMsg = "Hi Nucleus Team! I just submitted an inquiry on the website.\n\n" +
+                    "*Name:* " + fd.get('name') + "\n" +
+                    "*Email:* " + fd.get('email') + "\n" +
+                    "*Phone:* " + (fd.get('phone') || 'N/A') + "\n" +
+                    "*Company:* " + (fd.get('company') || 'N/A') + "\n" +
+                    "*Role:* " + (fd.get('role') || 'N/A') + "\n" +
+                    "*Interest:* " + (fd.get('interest') || 'N/A') + "\n" +
+                    "*Message:* " + (fd.get('message') || 'N/A');
+        
+        // Open WhatsApp
+        var waUrl = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(waMsg);
+        setTimeout(function() {
+          window.location.href = waUrl;
+          form.reset();
+          msg.innerHTML = '✓ Thank you! A consultant will reach out within 24 hours.';
+        }, 1500);
+        
+      }).catch(function() {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      });
+    }
+  </script>
+</body>
+</html>

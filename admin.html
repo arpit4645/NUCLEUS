@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard — Nucleus Consultant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0F2E0F; --green: #1A4A1A; --gold: #F0C040;
+      --cream: #F7F5F0; --paper: #F7F5F0; --white: #fff;
+      --line: rgba(26,74,26,0.15); --muted: #888780;
+      --ink-2: #2C2C2A; --bg: #F7F5F0;
+      --serif: "Playfair Display",serif; --sans: "DM Sans",sans-serif;
+      --mono: "DM Mono",monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin:0; font-family:var(--sans); background:var(--cream); color:var(--ink); -webkit-font-smoothing:antialiased; }
+    .admin-layout { display:grid; grid-template-columns:320px 1fr; min-height:100vh; }
+
+    /* ── Sidebar ── */
+    .sidebar { background:var(--ink); color:var(--white); padding:32px 24px; display:flex; flex-direction:column; gap:32px; }
+    .sidebar-logo { font-family:var(--serif); font-size:24px; font-weight:700; color:var(--white); }
+    .sidebar-logo span { color:var(--gold); font-style:italic; font-weight:400; }
+    .sidebar-nav { display:flex; flex-direction:column; gap:4px; }
+    .sidebar-nav button {
+      background:none; border:none; color:rgba(255,255,255,.6); font:inherit;
+      font-size:14px; padding:12px 14px; border-radius:8px; cursor:pointer;
+      text-align:left; transition:background .2s, color .2s;
+      display: flex; align-items: center; gap: 12px; width: 100%;
+    }
+    .sidebar-nav button:hover { background:rgba(255,255,255,.08); color:var(--white); }
+    .sidebar-nav button.active { background:rgba(232,181,71,.18); color:var(--gold); }
+    .sidebar-nav button svg { opacity: 0.6; transition: opacity 0.2s; }
+    .sidebar-nav button:hover svg, .sidebar-nav button.active svg { opacity: 1; }
+
+    .post-list { display:flex; flex-direction:column; gap:8px; overflow-y:auto; flex:1; }
+    .post-list-item {
+      padding:12px 14px; border-radius:8px; background:rgba(255,255,255,.06);
+      cursor:pointer; border:1px solid transparent; transition:all .2s;
+    }
+    .post-list-item:hover { background:rgba(255,255,255,.1); }
+    .post-list-item.active { border-color:var(--gold); background:rgba(232,181,71,.12); }
+    .post-list-item h4 { margin:0 0 4px; font-size:13px; color:var(--white); font-family:var(--sans); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .post-list-item p { margin:0; font-size:11px; color:rgba(255,255,255,.4); font-family:var(--mono); }
+    .post-list-item .pill { display:inline-block; font-size:9px; font-family:var(--mono); letter-spacing:.12em; text-transform:uppercase; padding:2px 7px; border-radius:99px; margin-top:4px; }
+    .pill-published { background:rgba(27,94,63,.5); color:#7fffc4; }
+    .pill-draft { background:rgba(255,255,255,.1); color:rgba(255,255,255,.5); }
+    .no-posts { font-size:13px; color:rgba(255,255,255,.3); text-align:center; padding:20px 0; }
+
+    /* ── Main ── */
+    .main { display:flex; flex-direction:column; }
+    .topbar {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 40px; background:var(--white); border-bottom:1px solid var(--line);
+      position:sticky; top:0; z-index:10;
+    }
+    .topbar h1 { margin:0; font-family:var(--serif); font-size:28px; font-weight:600; }
+    .topbar-actions { display:flex; gap:10px; }
+    .btn { padding:10px 22px; border-radius:4px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; border:1px solid transparent; transition:all .25s; }
+    .btn-primary { background:var(--ink); color:var(--white); }
+    .btn-primary:hover { background:var(--green); }
+    .btn-ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+    .btn-ghost:hover { border-color:var(--ink); }
+    .btn-gold { background:var(--gold); color:var(--ink); }
+    .btn-gold:hover { background:#d4a33e; }
+    .btn-danger { background:#dc2626; color:#fff; }
+    .btn-danger:hover { background:#b91c1c; }
+    .btn-sm { padding:7px 14px; font-size:12px; }
+
+    .content { padding:40px; flex:1; }
+
+    /* ── Form ── */
+    .form-grid { display:grid; grid-template-columns:1fr 360px; gap:32px; align-items:start; }
+    .panel { background:var(--white); border:1px solid var(--line); border-radius:16px; padding:28px; }
+    .panel h3 { margin:0 0 20px; font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+    .field { display:flex; flex-direction:column; gap:6px; margin-bottom:18px; }
+    .field:last-child { margin-bottom:0; }
+    .field label { font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+    .field input, .field textarea, .field select {
+      font:inherit; font-family:var(--sans); padding:12px 14px; border:1px solid var(--line);
+      border-radius:10px; background:var(--paper); color:var(--ink); transition:border-color .2s, box-shadow .2s;
+      resize:vertical;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(27,94,63,.1);
+    }
+    .field textarea { min-height:200px; line-height:1.6; }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+    /* Image preview */
+    .img-preview {
+      width:100%; aspect-ratio:16/9; border-radius:10px; border:2px dashed var(--line);
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
+      background:var(--paper); margin-bottom:12px; cursor:pointer; transition:border-color .2s;
+      position:relative;
+    }
+    .img-preview:hover { border-color:var(--green); }
+    .img-preview img { width:100%; height:100%; object-fit:cover; }
+    .img-preview .placeholder { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
+    .img-preview input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+
+    /* Category pills */
+    .cat-pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .cat-pill {
+      padding:6px 14px; border:1px solid var(--line); border-radius:4px;
+      font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+      cursor:pointer; transition:all .2s; background:transparent; color:var(--ink-2);
+    }
+    .cat-pill.selected { background:var(--ink); color:var(--white); border-color:var(--ink); }
+
+    /* Toast */
+    .toast {
+      position:fixed; bottom:32px; right:32px; padding:14px 24px;
+      background:var(--ink); color:var(--white); border-radius:10px;
+      font-size:14px; font-weight:500; z-index:999;
+      transform:translateY(80px); opacity:0; transition:all .35s;
+      display:flex; align-items:center; gap:10px;
+    }
+    .toast.show { transform:none; opacity:1; }
+    .toast.success { border-left:4px solid #22c55e; }
+    .toast.error { border-left:4px solid #dc2626; }
+
+    /* Empty state */
+    .empty-state { text-align:center; padding:80px 20px; }
+    .empty-state h2 { font-family:var(--serif); font-size:32px; font-weight:400; margin:16px 0 10px; }
+    .empty-state p { color:var(--muted); max-width:36ch; margin:0 auto 28px; }
+    .empty-icon { font-size:48px; }
+
+    /* Stats bar */
+    .stats-bar {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1px; background:var(--line); border:1px solid var(--line);
+      border-radius:12px; overflow:hidden; margin-bottom:32px;
+    }
+    .stat { background:var(--white); padding:20px 24px; }
+    .stat .n { font-family:var(--serif); font-size:36px; font-weight:400; letter-spacing:-0.02em; }
+    .stat .l { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+
+    @media (max-width:1100px) {
+      .admin-layout { grid-template-columns:260px 1fr; }
+      .form-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:768px) {
+      .admin-layout { grid-template-columns:1fr; }
+      .sidebar { display:none; }
+      .content { padding:20px; }
+      .topbar { padding:16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loginGate" style="position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+  <div style="background:var(--paper);padding:40px;border-radius:12px;border:1px solid var(--line);width:100%;max-width:320px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
+    <div style="font-family:var(--serif);font-size:28px;color:var(--gold);margin-bottom:8px;">Nucleus Admin</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:24px;">Please enter your password to continue.</p>
+    <input type="password" id="adminPassword" placeholder="Password" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:6px;margin-bottom:16px;font-size:14px;background:var(--bg);color:var(--ink);" onkeydown="if(event.key==='Enter') checkLogin()" />
+    <button class="btn btn-primary" style="width:100%;" onclick="checkLogin()">Login →</button>
+    <p id="loginError" style="color:#d93025;font-size:12px;margin-top:12px;display:none;">Incorrect password.</p>
+  </div>
+</div>
+
+<div class="admin-layout" id="adminLayout" style="display:none;">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nucleus <span>Admin</span></div>
+    <nav class="sidebar-nav">
+      <button class="active" onclick="showView('homepage')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Homepage</button>
+      <button onclick="showView('services')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Services</button>
+      <button onclick="showView('casestudies')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Case Studies</button>
+      <button onclick="showView('testimonials')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Testimonials</button>
+      <button onclick="showView('team')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="19" cy="11" r="4"/></svg> Team</button>
+      <button onclick="showView('about')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> About Page</button>
+      <button onclick="showView('careers')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Careers</button>
+      <button onclick="showView('media')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Media</button>
+      <button onclick="showView('editor')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> New Blog Post</button>
+      <button onclick="showView('list')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> All Posts</button>
+      <button onclick="showView('settings')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Site Settings</button>
+      <button onclick="showView('leads')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Leads</button>
+      <button onclick="window.open('index.html','_blank')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> View Site</button>
+    </nav>
+    <div>
+      <p style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin:0 0 10px;">Published Posts</p>
+      <div class="post-list" id="sidebarList"></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Editor View -->
+    <div id="view-editor">
+      <div class="topbar">
+        <h1 id="editorTitle">New Post</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="saveDraft()">Save Draft</button>
+          <button class="btn btn-primary" onclick="publishPost()">Publish →</button>
+        </div>
+      </div>
+      <div class="content">
+        <input type="hidden" id="editingId" value="" />
+        <div class="form-grid">
+          <!-- Left: Content -->
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="panel">
+              <h3>Post Content</h3>
+              <div class="field">
+                <label>Title *</label>
+                <input type="text" id="postTitle" placeholder="Write a compelling headline…" />
+              </div>
+              <div class="field">
+                <label>Excerpt / Summary *</label>
+                <textarea id="postExcerpt" rows="3" placeholder="A short summary shown in the blog listing…"></textarea>
+              </div>
+              <div class="field">
+                <label>Full Article Content *</label>
+                <textarea id="postContent" style="min-height:320px;" placeholder="Write the full article here. Use double line-breaks for paragraphs…"></textarea>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Author & Details</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label>Author Name</label>
+                  <input type="text" id="postAuthor" placeholder="Nucleus Team" />
+                </div>
+                <div class="field">
+                  <label>Read Time (e.g. 7 MIN)</label>
+                  <input type="text" id="postReadTime" placeholder="7 MIN" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Date</label>
+                <input type="date" id="postDate" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Meta -->
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="panel">
+              <h3>Cover Image</h3>
+              <div class="img-preview" id="imgPreview">
+                <div class="placeholder" onclick="document.getElementById('imgUpload').click()" style="cursor:pointer; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                  <div style="font-size:32px;margin-bottom:8px;">🖼</div>
+                  Click to upload cover image
+                </div>
+                <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+              </div>
+              <input type="hidden" id="imgPos" value="50% 50%" />
+              <button class="btn btn-ghost btn-sm" onclick="clearImage()" style="width:100%;">Remove image</button>
+            </div>
+
+            <div class="panel">
+              <h3>Category</h3>
+              <div class="cat-pills" id="catPills">
+                <button class="cat-pill selected" data-cat="Strategy" onclick="selectCat(this)">Strategy</button>
+                <button class="cat-pill" data-cat="Sales" onclick="selectCat(this)">Sales</button>
+                <button class="cat-pill" data-cat="Leadership" onclick="selectCat(this)">Leadership</button>
+                <button class="cat-pill" data-cat="Purpose" onclick="selectCat(this)">Purpose</button>
+                <button class="cat-pill" data-cat="Stories" onclick="selectCat(this)">Stories</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Post Settings</h3>
+              <div class="field">
+                <label>Status</label>
+                <select id="postStatus">
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Featured Post?</label>
+                <select id="postFeatured">
+                  <option value="false">No</option>
+                  <option value="true">Yes — show at top of journal</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="panel" id="deletePanel" style="display:none;">
+              <h3>Danger Zone</h3>
+              <button class="btn btn-danger" style="width:100%;" onclick="deletePost()">Delete This Post</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- List View -->
+    <div id="view-list" style="display:none;">
+      <div class="topbar">
+        <h1>All Posts</h1>
+        <button class="btn btn-primary" onclick="newPost()">+ New Post</button>
+      </div>
+      <div class="content">
+        <div class="stats-bar" id="statsBar"></div>
+        <div id="allPostsList"></div>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div id="view-settings" style="display:none;">
+      <div class="topbar">
+        <h1>Site Settings</h1>
+        <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+      <div class="content form-grid">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+
+          <div class="panel">
+            <h3>Admin Security</h3>
+            <div class="field">
+              <label>New Dashboard Password</label>
+              <input type="password" id="set_pwd" placeholder="Enter new password" />
+            </div>
+            <div class="field">
+              <label>Confirm New Password</label>
+              <input type="password" id="set_pwd_confirm" placeholder="Re-enter password" />
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">Default password is <strong>nucleusadmin</strong>. Leave blank to keep current.</div>
+            <button class="btn btn-gold btn-sm" style="margin-top:12px;" onclick="changePassword()">Update Password</button>
+            <button class="btn btn-ghost btn-sm" style="margin-top:6px;" onclick="logout()">Log Out</button>
+          </div>
+
+          <div class="panel">
+            <h3>Global Stats (Homepage & About)</h3>
+            <div class="field-row">
+              <div class="field"><label>Lives Transformed</label><input type="text" id="set_lives" value="2400" /></div>
+              <div class="field"><label>Businesses Mentored</label><input type="text" id="set_biz" value="180" /></div>
+            </div>
+            <div class="field-row" style="margin-top:18px;">
+              <div class="field"><label>Years of Practice</label><input type="text" id="set_years" value="15" /></div>
+              <div class="field"><label>Avg Revenue Lift (%)</label><input type="text" id="set_lift" value="30" /></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Contact Information</h3>
+            <div class="field"><label>Email Address</label><input type="text" id="set_email" value="hello@nucleusconsultant.in" /></div>
+            <div class="field"><label>Phone Number</label><input type="text" id="set_phone" value="+91 8156 076 680" /></div>
+            <div class="field"><label>Office Address</label><input type="text" id="set_address" value="VESU · SURAT · 21.14°N 72.78°E" /></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="panel">
+            <h3>Social Media Links</h3>
+            <div class="field"><label>Instagram URL</label><input type="text" id="set_insta" value="#" /></div>
+            <div class="field"><label>LinkedIn URL</label><input type="text" id="set_linkedin" value="#" /></div>
+            <div class="field"><label>Twitter URL</label><input type="text" id="set_twitter" value="#" /></div>
+          </div>
+          <div class="panel">
+            <h3>Form Integrations</h3>
+            <div class="field"><label>Formspree Endpoint URL</label><input type="text" id="set_form" value="https://formspree.io/f/hello" /></div>
+            <div class="field"><label>WhatsApp Number</label><input type="text" id="set_wa" value="918156076680" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leads View -->
+    <div id="view-leads" style="display:none;">
+      <div class="topbar">
+        <h1>Form Submissions</h1>
+        <button class="btn btn-ghost" onclick="clearLeads()">Clear All</button>
+      </div>
+      <div class="content">
+        <div id="leadsList"></div>
+      </div>
+    </div>
+
+    <!-- Homepage Content View -->
+    <div id="view-homepage" style="display:none;">
+      <div class="topbar">
+        <h1>Homepage Content</h1>
+        <button class="btn btn-primary" onclick="saveHomepage()">Save Changes</button>
+      </div>
+      <div class="content">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:800px;">
+          <div class="panel">
+            <h3>Hero Section</h3>
+            <div class="field"><label>Headline Line 1</label><input type="text" id="hp_hero_line1" value="Your Business Is Not Stuck" /></div>
+            <div class="field"><label>Headline Line 2</label><input type="text" id="hp_hero_line2" value="Because of Strategy." /></div>
+            <div class="field"><label>Headline Line 3</label><input type="text" id="hp_hero_line3" value="It Is Stuck Because of Thinking." /></div>
+            <div class="field"><label>Subheadline</label><textarea id="hp_hero_sub" rows="3">We transform the way leaders think, teams behave, and businesses grow — by aligning mindset, culture, and systems.</textarea></div>
+            <div class="field-row">
+              <div class="field"><label>CTA Button 1 Label</label><input type="text" id="hp_cta1_label" value="Diagnose My Business" /></div>
+              <div class="field"><label>CTA Button 1 Link</label><input type="text" id="hp_cta1_link" value="contact.html" /></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>CTA Button 2 Label</label><input type="text" id="hp_cta2_label" value="Start Transformation Journey" /></div>
+              <div class="field"><label>CTA Button 2 Link</label><input type="text" id="hp_cta2_link" value="services.html" /></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Pain Mirror Section</h3>
+            <div class="field"><label>Title</label><input type="text" id="hp_pain_title" value="If This Feels Familiar… You're Not Alone" /></div>
+            <div class="field"><label>Bullet Points (one per line)</label><textarea id="hp_pain_bullets" rows="5">Team is not taking ownership
+Sales is inconsistent
+Growth feels unpredictable
+You are stuck in daily firefighting
+Everything depends on you</textarea></div>
+          </div>
+          <div class="panel">
+            <h3>Philosophy Quote</h3>
+            <div class="field"><label>Quote Text</label><textarea id="hp_philosophy" rows="3">We don't believe in controlling people. We believe in building people who don't need control.</textarea></div>
+          </div>
+          <div class="panel">
+            <h3>Final CTA Section</h3>
+            <div class="field"><label>CTA Heading</label><input type="text" id="hp_final_heading" value="Ready to Transform Your Business?" /></div>
+            <div class="field-row">
+              <div class="field"><label>Button 1 Label</label><input type="text" id="hp_final_btn1" value="Book Business Diagnosis" /></div>
+              <div class="field"><label>Button 2 Label</label><input type="text" id="hp_final_btn2" value="Apply for Transformation" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services View -->
+    <div id="view-services" style="display:none;">
+      <div class="topbar">
+        <h1>Services</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="addService()">+ Add Service</button>
+          <button class="btn btn-primary" onclick="saveServices()">Save All</button>
+        </div>
+      </div>
+      <div class="content">
+        <div id="servicesList" style="display:flex;flex-direction:column;gap:16px;max-width:800px;"></div>
+      </div>
+    </div>
+
+    <!-- Case Studies View -->
+    <div id="view-casestudies" style="display:none;">
+      <div class="topbar">
+        <h1>Case Studies</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="addCaseStudy()">+ Add Case Study</button>
+          <button class="btn btn-primary" onclick="saveCaseStudies()">Save All</button>
+        </div>
+      </div>
+      <div class="content">
+        <div id="caseStudiesList" style="display:flex;flex-direction:column;gap:16px;max-width:800px;"></div>
+      </div>
+    </div>
+
+    <!-- Testimonials View -->
+    <div id="view-testimonials" style="display:none;">
+      <div class="topbar">
+        <h1>Testimonials</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="addTestimonial()">+ Add Testimonial</button>
+          <button class="btn btn-primary" onclick="saveTestimonials()">Save All</button>
+        </div>
+      </div>
+      <div class="content">
+        <div id="testimonialsList" style="display:flex;flex-direction:column;gap:16px;max-width:800px;"></div>
+      </div>
+    </div>
+
+    <!-- Team View -->
+    <div id="view-team" style="display:none;">
+      <div class="topbar">
+        <h1>Team Members</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="addTeamMember()">+ Add Member</button>
+          <button class="btn btn-primary" onclick="saveTeam()">Save All</button>
+        </div>
+      </div>
+      <div class="content">
+        <div id="teamList" style="display:flex;flex-direction:column;gap:16px;max-width:800px;"></div>
+      </div>
+    </div>
+
+    <!-- About View -->
+    <div id="view-about" style="display:none;">
+      <div class="topbar">
+        <h1>About Page</h1>
+        <button class="btn btn-primary" onclick="saveAbout()">Save Changes</button>
+      </div>
+      <div class="content">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:800px;">
+          <div class="panel">
+            <h3>Vision</h3>
+            <div class="field"><label>Vision Statement</label><textarea id="about_vision" rows="4">To create a world where every business owner is a conscious leader who transforms lives, communities, and industries.</textarea></div>
+          </div>
+          <div class="panel">
+            <h3>Mission</h3>
+            <div class="field"><label>Mission Statement</label><textarea id="about_mission" rows="4">We transform businesses by transforming the people who run them — through mindset alignment, culture building, and systematic excellence.</textarea></div>
+          </div>
+          <div class="panel">
+            <h3>Values (one per line)</h3>
+            <div class="field"><label>Core Values</label><textarea id="about_values" rows="6">People over process
+Context over control
+Accountability over hierarchy
+Transformation over transaction
+Purpose over profit</textarea></div>
+          </div>
+          <div class="panel">
+            <h3>About Intro Text</h3>
+            <div class="field"><label>About Page Introduction</label><textarea id="about_intro" rows="5">Nucleus Consultant is a Surat-based business transformation firm. We help young minds and growing businesses clarify purpose and turn dreams into reality.</textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Careers View -->
+    <div id="view-careers" style="display:none;">
+      <div class="topbar">
+        <h1>Job Listings</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="addJob()">+ Add Position</button>
+          <button class="btn btn-primary" onclick="saveCareers()">Save All</button>
+        </div>
+      </div>
+      <div class="content">
+        <div id="careersList" style="display:flex;flex-direction:column;gap:16px;max-width:800px;"></div>
+      </div>
+    </div>
+
+    <!-- Media View -->
+    <div id="view-media" style="display:none;">
+      <div class="topbar">
+        <h1>Media & Assets</h1>
+        <button class="btn btn-primary" onclick="saveMedia()">Save Changes</button>
+      </div>
+      <div class="content">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;">
+          <div class="panel">
+            <h3>Logo</h3>
+            <div class="img-preview" id="media_logo_preview" style="aspect-ratio:3/1;">
+              <img src="assets/logo.png" alt="Logo" />
+            </div>
+            <input type="file" id="media_logo_upload" accept="image/*" onchange="handleMediaUpload('logo',event)" />
+          </div>
+          <div class="panel">
+            <h3>Hero Background</h3>
+            <div class="img-preview" id="media_hero_preview">
+              <img src="assets/hero_bg2.png" alt="Hero BG" />
+            </div>
+            <input type="file" id="media_hero_upload" accept="image/*" onchange="handleMediaUpload('hero',event)" />
+          </div>
+          <div class="panel">
+            <h3>OG / Social Share Image</h3>
+            <div class="img-preview" id="media_og_preview">
+              <div class="placeholder">Upload OG image (1200×630)</div>
+            </div>
+            <input type="file" id="media_og_upload" accept="image/*" onchange="handleMediaUpload('og',event)" />
+          </div>
+          <div class="panel">
+            <h3>Favicon</h3>
+            <div class="img-preview" id="media_favicon_preview" style="aspect-ratio:1;max-width:120px;">
+              <img src="assets/logo.png" alt="Favicon" />
+            </div>
+            <input type="file" id="media_favicon_upload" accept="image/*" onchange="handleMediaUpload('favicon',event)" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Storage helpers ─────────────────────────────────────────────────────────
+const STORAGE_KEY = 'nucleus_blog_posts';
+
+function getPosts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+
+function savePosts(posts) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+}
+
+function genId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+}
+
+// ── Toast ───────────────────────────────────────────────────────────────────
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = (type === 'success' ? '✓ ' : '✗ ') + msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── Views ───────────────────────────────────────────────────────────────────
+const ALL_VIEWS = ['editor','list','settings','leads','homepage','services','casestudies','testimonials','team','about','careers','media'];
+function showView(view) {
+  ALL_VIEWS.forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) el.style.display = v === view ? '' : 'none';
+  });
+  document.querySelectorAll('.sidebar-nav button').forEach(b => b.classList.remove('active'));
+  if (event && event.currentTarget) event.currentTarget.classList.add('active');
+
+  if (view === 'leads') loadLeads();
+  if (view === 'list') renderAllPosts();
+  if (view === 'homepage') loadHomepage();
+  if (view === 'services') renderServices();
+  if (view === 'casestudies') renderCaseStudies();
+  if (view === 'testimonials') renderTestimonials();
+  if (view === 'team') renderTeamMembers();
+  if (view === 'about') loadAbout();
+  if (view === 'careers') renderCareers();
+  renderSidebar();
+}
+
+// ── Image upload ────────────────────────────────────────────────────────────
+let currentImageBase64 = '';
+
+function updateImagePreviewPos() {
+  const pos = document.getElementById('imgPos').value;
+  const img = document.querySelector('#imgPreview img');
+  if (img) img.style.objectPosition = pos;
+}
+
+function handleImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 3 * 1024 * 1024) { showToast('Image too large (max 3MB)', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    currentImageBase64 = ev.target.result;
+    const preview = document.getElementById('imgPreview');
+    preview.innerHTML = `<img loading="lazy" src="${currentImageBase64}" alt="Preview" style="object-position:${document.getElementById('imgPos').value}; cursor:grab;" draggable="false" />
+      <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.6);color:#fff;padding:6px 12px;border-radius:20px;font-size:11px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.3);">✥ Drag to pan</div>
+      <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearImage() {
+  currentImageBase64 = '';
+  document.getElementById('imgPreview').innerHTML = `
+    <div class="placeholder" onclick="document.getElementById('imgUpload').click()" style="cursor:pointer; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div style="font-size:32px;margin-bottom:8px;">🖼</div>Click to upload cover image
+    </div>
+    <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />`;
+  document.getElementById('imgPos').value = '50% 50%';
+}
+
+
+// ── Image Dragging ─────────────────────────────────────────────────────────
+let isDragging = false;
+let startX = 0, startY = 0;
+let posX = 50, posY = 50;
+
+document.getElementById('imgPreview').addEventListener('mousedown', function(e) {
+  if (e.target.tagName !== 'IMG') return;
+  isDragging = true;
+  startX = e.clientX;
+  startY = e.clientY;
+  e.target.style.cursor = 'grabbing';
+  
+  let p = document.getElementById('imgPos').value;
+  if(p === 'center' || !p) { posX=50; posY=50; }
+  else if(p === 'top') { posX=50; posY=0; }
+  else if(p === 'bottom') { posX=50; posY=100; }
+  else if(p === 'left') { posX=0; posY=50; }
+  else if(p === 'right') { posX=100; posY=50; }
+  else {
+    let parts = p.split(' ');
+    if(parts.length===2) {
+      posX = parseFloat(parts[0]) || 50;
+      posY = parseFloat(parts[1]) || 50;
+    }
+  }
+});
+
+document.addEventListener('mousemove', function(e) {
+  if (!isDragging) return;
+  const img = document.querySelector('#imgPreview img');
+  if (!img) return;
+  let dx = e.clientX - startX;
+  let dy = e.clientY - startY;
+  let nx = Math.max(0, Math.min(100, posX - (dx * 0.4)));
+  let ny = Math.max(0, Math.min(100, posY - (dy * 0.4)));
+  img.style.objectPosition = nx + '% ' + ny + '%';
+});
+
+document.addEventListener('mouseup', function(e) {
+  if (!isDragging) return;
+  isDragging = false;
+  const img = document.querySelector('#imgPreview img');
+  if (img) {
+    img.style.cursor = 'grab';
+    let nx = Math.max(0, Math.min(100, posX - ((e.clientX - startX) * 0.4)));
+    let ny = Math.max(0, Math.min(100, posY - ((e.clientY - startY) * 0.4)));
+    document.getElementById('imgPos').value = nx.toFixed(1) + '% ' + ny.toFixed(1) + '%';
+  }
+});
+
+function updateImagePreviewPos() {} // Deprecated, kept to avoid errors
+
+// ── Category ─────────────────────────────────────────────────────────────────
+function selectCat(btn) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function getSelectedCat() {
+  const sel = document.querySelector('.cat-pill.selected');
+  return sel ? sel.dataset.cat : 'Strategy';
+}
+
+function setSelectedCat(cat) {
+  document.querySelectorAll('.cat-pill').forEach(p => {
+    p.classList.toggle('selected', p.dataset.cat === cat);
+  });
+}
+
+// ── Build post object ────────────────────────────────────────────────────────
+function getFormData(status) {
+  const title = document.getElementById('postTitle').value.trim();
+  const excerpt = document.getElementById('postExcerpt').value.trim();
+  const content = document.getElementById('postContent').value.trim();
+  if (!title) { showToast('Title is required', 'error'); return null; }
+  if (!excerpt) { showToast('Excerpt is required', 'error'); return null; }
+  if (!content) { showToast('Content is required', 'error'); return null; }
+
+  const rawDate = document.getElementById('postDate').value;
+  const dateLabel = rawDate ? new Date(rawDate).toLocaleDateString('en-IN', {month:'short', year:'numeric'}).toUpperCase() : new Date().toLocaleDateString('en-IN', {month:'short', year:'numeric'}).toUpperCase();
+
+  return {
+    title,
+    excerpt,
+    content,
+    author: document.getElementById('postAuthor').value.trim() || 'Nucleus Team',
+    readTime: document.getElementById('postReadTime').value.trim() || '5 MIN',
+    date: rawDate || new Date().toISOString().slice(0,10),
+    dateLabel,
+    category: getSelectedCat(),
+    status: status || document.getElementById('postStatus').value,
+    featured: document.getElementById('postFeatured').value === 'true',
+    image: currentImageBase64
+  };
+}
+
+// ── Save/Publish ─────────────────────────────────────────────────────────────
+function publishPost() { saveOrUpdate('published'); }
+function saveDraft()   { saveOrUpdate('draft'); }
+
+function saveOrUpdate(forceStatus) {
+  const data = getFormData(forceStatus);
+  if (!data) return;
+
+  const posts = getPosts();
+  const editingId = document.getElementById('editingId').value;
+
+  if (editingId) {
+    const idx = posts.findIndex(p => p.id === editingId);
+    if (idx !== -1) {
+      posts[idx] = { ...posts[idx], ...data, updatedAt: new Date().toISOString() };
+      savePosts(posts);
+      showToast(forceStatus === 'published' ? 'Post updated & published!' : 'Draft saved!');
+    }
+  } else {
+    const newPost = { id: genId(), createdAt: new Date().toISOString(), ...data };
+    posts.unshift(newPost);
+    savePosts(posts);
+    document.getElementById('editingId').value = newPost.id;
+    document.getElementById('deletePanel').style.display = '';
+    showToast(forceStatus === 'published' ? 'Post published to blog!' : 'Draft saved!');
+  }
+  renderSidebar();
+  document.getElementById('editorTitle').textContent = data.title;
+}
+
+// ── New post / Edit ──────────────────────────────────────────────────────────
+function newPost() {
+  document.getElementById('editingId').value = '';
+  document.getElementById('postTitle').value = '';
+  document.getElementById('postExcerpt').value = '';
+  document.getElementById('postContent').value = '';
+  document.getElementById('postAuthor').value = '';
+  document.getElementById('postReadTime').value = '';
+  document.getElementById('postDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('postStatus').value = 'published';
+  document.getElementById('postFeatured').value = 'false';
+  document.getElementById('editorTitle').textContent = 'New Post';
+  document.getElementById('deletePanel').style.display = 'none';
+  clearImage();
+  setSelectedCat('Strategy');
+  showView('editor');
+}
+
+function editPost(id) {
+  const post = getPosts().find(p => p.id === id);
+  if (!post) return;
+  document.getElementById('editingId').value = id;
+  document.getElementById('postTitle').value = post.title;
+  document.getElementById('postExcerpt').value = post.excerpt;
+  document.getElementById('postContent').value = post.content;
+  document.getElementById('postAuthor').value = post.author;
+  document.getElementById('postReadTime').value = post.readTime;
+  document.getElementById('postDate').value = post.date;
+  document.getElementById('postStatus').value = post.status;
+  document.getElementById('postFeatured').value = post.featured ? 'true' : 'false';
+  document.getElementById('editorTitle').textContent = post.title;
+  document.getElementById('deletePanel').style.display = '';
+  setSelectedCat(post.category);
+  if (post.image) {
+    currentImageBase64 = post.image;
+    document.getElementById('imgPreview').innerHTML = `<img loading="lazy" src="${post.image}" alt="Preview" />
+      <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />`;
+  } else { clearImage(); }
+  showView('editor');
+}
+
+function deletePost() {
+  if (!confirm('Delete this post? This cannot be undone.')) return;
+  const id = document.getElementById('editingId').value;
+  const posts = getPosts().filter(p => p.id !== id);
+  savePosts(posts);
+  showToast('Post deleted');
+  newPost();
+}
+
+// ── Render sidebar list ──────────────────────────────────────────────────────
+function renderSidebar() {
+  const posts = getPosts();
+  const container = document.getElementById('sidebarList');
+  if (!posts.length) {
+    container.innerHTML = '<div class="no-posts">No posts yet</div>';
+    return;
+  }
+  container.innerHTML = posts.map(p => `
+    <div class="post-list-item" onclick="editPost('${p.id}')">
+      <h4>${escHtml(p.title)}</h4>
+      <p>${p.category} · ${p.dateLabel}</p>
+      <span class="pill ${p.status === 'published' ? 'pill-published' : 'pill-draft'}">${p.status}</span>
+    </div>
+  `).join('');
+}
+
+// ── Render all posts table ───────────────────────────────────────────────────
+function renderAllPosts() {
+  const posts = getPosts();
+  const published = posts.filter(p => p.status === 'published').length;
+  const drafts = posts.filter(p => p.status === 'draft').length;
+
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat"><div class="n">${posts.length}</div><div class="l">Total Posts</div></div>
+    <div class="stat"><div class="n">${published}</div><div class="l">Published</div></div>
+    <div class="stat"><div class="n">${drafts}</div><div class="l">Drafts</div></div>
+  `;
+
+  if (!posts.length) {
+    document.getElementById('allPostsList').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">✦</div>
+        <h2>No posts yet</h2>
+        <p>Create your first blog post to get started.</p>
+        <button class="btn btn-primary" onclick="newPost()">Write First Post</button>
+      </div>`;
+    return;
+  }
+
+  document.getElementById('allPostsList').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      ${posts.map(p => `
+        <div class="panel" style="display:flex;align-items:center;gap:20px;padding:20px 24px;">
+          <div style="width:64px;height:48px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--cream);">
+            ${p.image ? `<img loading="lazy" src="${p.image}" style="width:100%;height:100%;object-fit:cover;" />` : '<div style="width:100%;height:100%;background:var(--cream);"></div>'}
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(p.title)}</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;margin-top:4px;">${p.category} · ${p.dateLabel} · ${p.readTime}</div>
+          </div>
+          <span class="pill ${p.status === 'published' ? 'pill-published' : 'pill-draft'}" style="flex-shrink:0;font-size:10px;">${p.status}</span>
+          ${p.featured ? '<span class="pill" style="background:rgba(232,181,71,.2);color:#a07a00;flex-shrink:0;font-size:10px;">featured</span>' : ''}
+          <button class="btn btn-ghost btn-sm" style="flex-shrink:0;" onclick="editPost('${p.id}')">Edit</button>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+
+// ── Settings ─────────────────────────────────────────────────────────────────
+function loadSettings() {
+  let s;
+  try { s = JSON.parse(localStorage.getItem('nucleus_site_settings')) || {}; } catch(e) { s = {}; }
+  if(s.lives) document.getElementById('set_lives').value = s.lives;
+  if(s.biz) document.getElementById('set_biz').value = s.biz;
+  if(s.years) document.getElementById('set_years').value = s.years;
+  if(s.lift) document.getElementById('set_lift').value = s.lift;
+  if(s.email) document.getElementById('set_email').value = s.email;
+  if(s.phone) document.getElementById('set_phone').value = s.phone;
+  if(s.address) document.getElementById('set_address').value = s.address;
+  if(s.insta) document.getElementById('set_insta').value = s.insta;
+  if(s.linkedin) document.getElementById('set_linkedin').value = s.linkedin;
+  if(s.twitter) document.getElementById('set_twitter').value = s.twitter;
+  if(s.form) document.getElementById('set_form').value = s.form;
+  if(s.wa) document.getElementById('set_wa').value = s.wa;
+}
+
+function changePassword() {
+  const pwd = document.getElementById('set_pwd').value.trim();
+  const confirm = document.getElementById('set_pwd_confirm').value.trim();
+  if (!pwd) { showToast('Please enter a new password.', 'error'); return; }
+  if (pwd.length < 6) { showToast('Password must be at least 6 characters.', 'error'); return; }
+  if (pwd !== confirm) { showToast('Passwords do not match.', 'error'); return; }
+  let s; try { s = JSON.parse(localStorage.getItem('nucleus_site_settings')) || {}; } catch(e) { s = {}; }
+  s.adminPwd = pwd;
+  localStorage.setItem('nucleus_site_settings', JSON.stringify(s));
+  document.getElementById('set_pwd').value = '';
+  document.getElementById('set_pwd_confirm').value = '';
+  showToast('Password updated successfully!');
+}
+
+function logout() {
+  sessionStorage.removeItem('nucleus_auth');
+  location.reload();
+}
+
+function saveSettings() {
+  const s = {
+    lives: document.getElementById('set_lives').value,
+    biz: document.getElementById('set_biz').value,
+    years: document.getElementById('set_years').value,
+    lift: document.getElementById('set_lift').value,
+    email: document.getElementById('set_email').value,
+    phone: document.getElementById('set_phone').value,
+    address: document.getElementById('set_address').value,
+    insta: document.getElementById('set_insta').value,
+    linkedin: document.getElementById('set_linkedin').value,
+    twitter: document.getElementById('set_twitter').value,
+    form: document.getElementById('set_form').value,
+    wa: document.getElementById('set_wa').value
+  };
+  localStorage.setItem('nucleus_site_settings', JSON.stringify(s));
+  showToast('Site settings saved globally!');
+}
+
+loadSettings();
+
+
+// ── Leads ───────────────────────────────────────────────────────────────────
+function loadLeads() {
+  const container = document.getElementById('leadsList');
+  let leads = [];
+  try { leads = JSON.parse(localStorage.getItem('nucleus_leads') || '[]'); } catch(e) {}
+
+  if (!leads.length) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📥</div><h2>No submissions yet</h2><p>When visitors fill out the contact form, their details will appear here.</p></div>';
+    return;
+  }
+
+  container.innerHTML = '<div style="display:flex;flex-direction:column;gap:16px;">' + leads.map(l => {
+    const d = new Date(l.date).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' });
+    return `
+      <div class="panel" style="padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+          <div>
+            <h3 style="margin:0 0 4px;font-family:var(--sans);font-size:18px;color:var(--ink);letter-spacing:0;text-transform:none;">${escHtml(l.name)}</h3>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;">${d} · ${escHtml(l.interest)}</div>
+          </div>
+          <div style="text-align:right;">
+            <a href="mailto:${escHtml(l.email)}" style="display:block;font-size:14px;color:var(--green);font-weight:500;text-decoration:none;margin-bottom:4px;">${escHtml(l.email)}</a>
+            <a href="tel:${escHtml(l.phone)}" style="display:block;font-size:13px;color:var(--ink-2);text-decoration:none;">${escHtml(l.phone)}</a>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;padding:12px;background:var(--paper);border-radius:8px;border:1px solid var(--line);">
+          <div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;">Company</div><div style="font-size:13px;">${escHtml(l.company)}</div></div>
+          <div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;">Role</div><div style="font-size:13px;">${escHtml(l.role)}</div></div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Message</div>
+          <div style="font-size:14px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;">${escHtml(l.message || 'No message provided.')}</div>
+        </div>
+      </div>
+    `;
+  }).join('') + '</div>';
+}
+
+function clearLeads() {
+  if(!confirm('Clear all form submissions?')) return;
+  localStorage.setItem('nucleus_leads', '[]');
+  loadLeads();
+  showToast('Leads cleared.');
+}
+
+
+// ── Auth ─────────────────────────────────────────────────────────────────────
+function checkLogin() {
+  const pwd = document.getElementById('adminPassword').value;
+  let s; try { s = JSON.parse(localStorage.getItem('nucleus_site_settings')) || {}; } catch(e) { s = {}; }
+  const realPwd = s.adminPwd || 'nucleusadmin';
+  
+  if (pwd === realPwd) {
+    sessionStorage.setItem('nucleus_auth', 'true');
+    document.getElementById('loginGate').style.display = 'none';
+    document.getElementById('adminLayout').style.display = '';
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+if (sessionStorage.getItem('nucleus_auth') === 'true') {
+  document.getElementById('loginGate').style.display = 'none';
+  document.getElementById('adminLayout').style.display = '';
+}
+
+// ── Homepage Content ─────────────────────────────────────────────────────────
+function loadHomepage() {
+  let d; try { d = JSON.parse(localStorage.getItem('nucleus_homepage')) || {}; } catch(e) { d = {}; }
+  if(d.hero_line1) document.getElementById('hp_hero_line1').value = d.hero_line1;
+  if(d.hero_line2) document.getElementById('hp_hero_line2').value = d.hero_line2;
+  if(d.hero_line3) document.getElementById('hp_hero_line3').value = d.hero_line3;
+  if(d.hero_sub) document.getElementById('hp_hero_sub').value = d.hero_sub;
+  if(d.cta1_label) document.getElementById('hp_cta1_label').value = d.cta1_label;
+  if(d.cta1_link) document.getElementById('hp_cta1_link').value = d.cta1_link;
+  if(d.cta2_label) document.getElementById('hp_cta2_label').value = d.cta2_label;
+  if(d.cta2_link) document.getElementById('hp_cta2_link').value = d.cta2_link;
+  if(d.pain_title) document.getElementById('hp_pain_title').value = d.pain_title;
+  if(d.pain_bullets) document.getElementById('hp_pain_bullets').value = d.pain_bullets;
+  if(d.philosophy) document.getElementById('hp_philosophy').value = d.philosophy;
+  if(d.final_heading) document.getElementById('hp_final_heading').value = d.final_heading;
+  if(d.final_btn1) document.getElementById('hp_final_btn1').value = d.final_btn1;
+  if(d.final_btn2) document.getElementById('hp_final_btn2').value = d.final_btn2;
+}
+function saveHomepage() {
+  const d = {
+    hero_line1: document.getElementById('hp_hero_line1').value,
+    hero_line2: document.getElementById('hp_hero_line2').value,
+    hero_line3: document.getElementById('hp_hero_line3').value,
+    hero_sub: document.getElementById('hp_hero_sub').value,
+    cta1_label: document.getElementById('hp_cta1_label').value,
+    cta1_link: document.getElementById('hp_cta1_link').value,
+    cta2_label: document.getElementById('hp_cta2_label').value,
+    cta2_link: document.getElementById('hp_cta2_link').value,
+    pain_title: document.getElementById('hp_pain_title').value,
+    pain_bullets: document.getElementById('hp_pain_bullets').value,
+    philosophy: document.getElementById('hp_philosophy').value,
+    final_heading: document.getElementById('hp_final_heading').value,
+    final_btn1: document.getElementById('hp_final_btn1').value,
+    final_btn2: document.getElementById('hp_final_btn2').value
+  };
+  localStorage.setItem('nucleus_homepage', JSON.stringify(d));
+  showToast('Homepage content saved!');
+}
+
+// ── Services CRUD ────────────────────────────────────────────────────────────
+function getServices() { try { return JSON.parse(localStorage.getItem('nucleus_services') || '[]'); } catch(e) { return []; } }
+function renderServices() {
+  const services = getServices();
+  const el = document.getElementById('servicesList');
+  if (!services.length) {
+    el.innerHTML = '<div class="panel" style="text-align:center;padding:40px;"><p style="color:var(--muted);">No services yet. Click "+ Add Service" to start.</p></div>';
+    return;
+  }
+  el.innerHTML = services.map((s,i) => `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-size:14px;text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--ink);">Service #${i+1}</h3>
+        <button class="btn btn-danger btn-sm" onclick="removeService(${i})">Remove</button>
+      </div>
+      <div class="field"><label>Title</label><input type="text" class="svc-title" value="${escHtml(s.title)}" /></div>
+      <div class="field"><label>Description</label><textarea class="svc-desc" rows="3">${escHtml(s.description)}</textarea></div>
+      <div class="field"><label>Icon Emoji</label><input type="text" class="svc-icon" value="${escHtml(s.icon||'🔧')}" style="max-width:80px;" /></div>
+    </div>
+  `).join('');
+}
+function addService() {
+  const services = getServices();
+  services.push({title:'',description:'',icon:'🔧'});
+  localStorage.setItem('nucleus_services', JSON.stringify(services));
+  renderServices();
+}
+function removeService(i) {
+  const services = getServices();
+  services.splice(i,1);
+  localStorage.setItem('nucleus_services', JSON.stringify(services));
+  renderServices();
+}
+function saveServices() {
+  const titles = document.querySelectorAll('.svc-title');
+  const descs = document.querySelectorAll('.svc-desc');
+  const icons = document.querySelectorAll('.svc-icon');
+  const services = [];
+  titles.forEach((t,i) => {
+    services.push({title:t.value, description:descs[i].value, icon:icons[i].value});
+  });
+  localStorage.setItem('nucleus_services', JSON.stringify(services));
+  showToast('Services saved!');
+}
+
+// ── Case Studies CRUD ────────────────────────────────────────────────────────
+function getCaseStudies() { try { return JSON.parse(localStorage.getItem('nucleus_casestudies') || '[]'); } catch(e) { return []; } }
+function renderCaseStudies() {
+  const items = getCaseStudies();
+  const el = document.getElementById('caseStudiesList');
+  if (!items.length) {
+    el.innerHTML = '<div class="panel" style="text-align:center;padding:40px;"><p style="color:var(--muted);">No case studies yet.</p></div>';
+    return;
+  }
+  el.innerHTML = items.map((s,i) => `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-size:14px;text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--ink);">Case Study #${i+1}</h3>
+        <button class="btn btn-danger btn-sm" onclick="removeCaseStudy(${i})">Remove</button>
+      </div>
+      <div class="field"><label>Client Name</label><input type="text" class="cs-client" value="${escHtml(s.client)}" /></div>
+      <div class="field"><label>Before Points (one per line)</label><textarea class="cs-before" rows="3">${escHtml(s.before)}</textarea></div>
+      <div class="field"><label>After Points (one per line)</label><textarea class="cs-after" rows="3">${escHtml(s.after)}</textarea></div>
+      <div class="field"><label>Result Summary</label><input type="text" class="cs-result" value="${escHtml(s.result||'')}" /></div>
+    </div>
+  `).join('');
+}
+function addCaseStudy() {
+  const items = getCaseStudies();
+  items.push({client:'',before:'',after:'',result:''});
+  localStorage.setItem('nucleus_casestudies', JSON.stringify(items));
+  renderCaseStudies();
+}
+function removeCaseStudy(i) {
+  const items = getCaseStudies();
+  items.splice(i,1);
+  localStorage.setItem('nucleus_casestudies', JSON.stringify(items));
+  renderCaseStudies();
+}
+function saveCaseStudies() {
+  const clients = document.querySelectorAll('.cs-client');
+  const befores = document.querySelectorAll('.cs-before');
+  const afters = document.querySelectorAll('.cs-after');
+  const results = document.querySelectorAll('.cs-result');
+  const items = [];
+  clients.forEach((c,i) => {
+    items.push({client:c.value, before:befores[i].value, after:afters[i].value, result:results[i].value});
+  });
+  localStorage.setItem('nucleus_casestudies', JSON.stringify(items));
+  showToast('Case studies saved!');
+}
+
+// ── Testimonials CRUD ────────────────────────────────────────────────────────
+function getTestimonials() { try { return JSON.parse(localStorage.getItem('nucleus_testimonials') || '[]'); } catch(e) { return []; } }
+function renderTestimonials() {
+  const items = getTestimonials();
+  const el = document.getElementById('testimonialsList');
+  if (!items.length) {
+    el.innerHTML = '<div class="panel" style="text-align:center;padding:40px;"><p style="color:var(--muted);">No testimonials yet.</p></div>';
+    return;
+  }
+  el.innerHTML = items.map((s,i) => `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-size:14px;text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--ink);">Testimonial #${i+1}</h3>
+        <button class="btn btn-danger btn-sm" onclick="removeTestimonial(${i})">Remove</button>
+      </div>
+      <div class="field"><label>Quote</label><textarea class="tm-quote" rows="3">${escHtml(s.quote)}</textarea></div>
+      <div class="field-row">
+        <div class="field"><label>Name</label><input type="text" class="tm-name" value="${escHtml(s.name)}" /></div>
+        <div class="field"><label>Role</label><input type="text" class="tm-role" value="${escHtml(s.role)}" /></div>
+      </div>
+      <div class="field"><label>Company</label><input type="text" class="tm-company" value="${escHtml(s.company||'')}" /></div>
+    </div>
+  `).join('');
+}
+function addTestimonial() {
+  const items = getTestimonials();
+  items.push({quote:'',name:'',role:'',company:''});
+  localStorage.setItem('nucleus_testimonials', JSON.stringify(items));
+  renderTestimonials();
+}
+function removeTestimonial(i) {
+  const items = getTestimonials();
+  items.splice(i,1);
+  localStorage.setItem('nucleus_testimonials', JSON.stringify(items));
+  renderTestimonials();
+}
+function saveTestimonials() {
+  const quotes = document.querySelectorAll('.tm-quote');
+  const names = document.querySelectorAll('.tm-name');
+  const roles = document.querySelectorAll('.tm-role');
+  const companies = document.querySelectorAll('.tm-company');
+  const items = [];
+  quotes.forEach((q,i) => {
+    items.push({quote:q.value, name:names[i].value, role:roles[i].value, company:companies[i].value});
+  });
+  localStorage.setItem('nucleus_testimonials', JSON.stringify(items));
+  showToast('Testimonials saved!');
+}
+
+// ── Team Members CRUD ────────────────────────────────────────────────────────
+function getTeam() { try { return JSON.parse(localStorage.getItem('nucleus_team') || '[]'); } catch(e) { return []; } }
+function renderTeamMembers() {
+  const items = getTeam();
+  const el = document.getElementById('teamList');
+  if (!items.length) {
+    el.innerHTML = '<div class="panel" style="text-align:center;padding:40px;"><p style="color:var(--muted);">No team members yet.</p></div>';
+    return;
+  }
+  el.innerHTML = items.map((s,i) => `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-size:14px;text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--ink);">Member #${i+1}</h3>
+        <button class="btn btn-danger btn-sm" onclick="removeTeamMember(${i})">Remove</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Name</label><input type="text" class="mem-name" value="${escHtml(s.name)}" /></div>
+        <div class="field"><label>Role</label><input type="text" class="mem-role" value="${escHtml(s.role)}" /></div>
+      </div>
+      <div class="field"><label>Bio</label><textarea class="mem-bio" rows="3">${escHtml(s.bio||'')}</textarea></div>
+      <div class="field"><label>LinkedIn URL</label><input type="text" class="mem-linkedin" value="${escHtml(s.linkedin||'')}" /></div>
+    </div>
+  `).join('');
+}
+function addTeamMember() {
+  const items = getTeam();
+  items.push({name:'',role:'',bio:'',linkedin:''});
+  localStorage.setItem('nucleus_team', JSON.stringify(items));
+  renderTeamMembers();
+}
+function removeTeamMember(i) {
+  const items = getTeam();
+  items.splice(i,1);
+  localStorage.setItem('nucleus_team', JSON.stringify(items));
+  renderTeamMembers();
+}
+function saveTeam() {
+  const names = document.querySelectorAll('.mem-name');
+  const roles = document.querySelectorAll('.mem-role');
+  const bios = document.querySelectorAll('.mem-bio');
+  const linkedins = document.querySelectorAll('.mem-linkedin');
+  const items = [];
+  names.forEach((n,i) => {
+    items.push({name:n.value, role:roles[i].value, bio:bios[i].value, linkedin:linkedins[i].value});
+  });
+  localStorage.setItem('nucleus_team', JSON.stringify(items));
+  showToast('Team members saved!');
+}
+
+// ── About Page ───────────────────────────────────────────────────────────────
+function loadAbout() {
+  let d; try { d = JSON.parse(localStorage.getItem('nucleus_about')) || {}; } catch(e) { d = {}; }
+  if(d.vision) document.getElementById('about_vision').value = d.vision;
+  if(d.mission) document.getElementById('about_mission').value = d.mission;
+  if(d.values) document.getElementById('about_values').value = d.values;
+  if(d.intro) document.getElementById('about_intro').value = d.intro;
+}
+function saveAbout() {
+  const d = {
+    vision: document.getElementById('about_vision').value,
+    mission: document.getElementById('about_mission').value,
+    values: document.getElementById('about_values').value,
+    intro: document.getElementById('about_intro').value
+  };
+  localStorage.setItem('nucleus_about', JSON.stringify(d));
+  showToast('About page content saved!');
+}
+
+// ── Careers/Jobs CRUD ────────────────────────────────────────────────────────
+function getCareers() { try { return JSON.parse(localStorage.getItem('nucleus_careers') || '[]'); } catch(e) { return []; } }
+function renderCareers() {
+  const items = getCareers();
+  const el = document.getElementById('careersList');
+  if (!items.length) {
+    el.innerHTML = '<div class="panel" style="text-align:center;padding:40px;"><p style="color:var(--muted);">No job listings yet.</p></div>';
+    return;
+  }
+  el.innerHTML = items.map((s,i) => `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-size:14px;text-transform:none;letter-spacing:0;font-family:var(--sans);color:var(--ink);">Position #${i+1}</h3>
+        <button class="btn btn-danger btn-sm" onclick="removeJob(${i})">Remove</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Job Title</label><input type="text" class="job-title" value="${escHtml(s.title)}" /></div>
+        <div class="field"><label>Type (Full-time / Part-time)</label><input type="text" class="job-type" value="${escHtml(s.type||'Full-time')}" /></div>
+      </div>
+      <div class="field"><label>Description</label><textarea class="job-desc" rows="3">${escHtml(s.description||'')}</textarea></div>
+      <div class="field"><label>Apply Link / Email</label><input type="text" class="job-link" value="${escHtml(s.link||'')}" /></div>
+      <div class="field"><label>Status</label>
+        <select class="job-status">
+          <option value="open" ${s.status==='open'?'selected':''}>Open</option>
+          <option value="closed" ${s.status==='closed'?'selected':''}>Closed</option>
+        </select>
+      </div>
+    </div>
+  `).join('');
+}
+function addJob() {
+  const items = getCareers();
+  items.push({title:'',type:'Full-time',description:'',link:'',status:'open'});
+  localStorage.setItem('nucleus_careers', JSON.stringify(items));
+  renderCareers();
+}
+function removeJob(i) {
+  const items = getCareers();
+  items.splice(i,1);
+  localStorage.setItem('nucleus_careers', JSON.stringify(items));
+  renderCareers();
+}
+function saveCareers() {
+  const titles = document.querySelectorAll('.job-title');
+  const types = document.querySelectorAll('.job-type');
+  const descs = document.querySelectorAll('.job-desc');
+  const links = document.querySelectorAll('.job-link');
+  const statuses = document.querySelectorAll('.job-status');
+  const items = [];
+  titles.forEach((t,i) => {
+    items.push({title:t.value, type:types[i].value, description:descs[i].value, link:links[i].value, status:statuses[i].value});
+  });
+  localStorage.setItem('nucleus_careers', JSON.stringify(items));
+  showToast('Job listings saved!');
+}
+
+// ── Media Uploads ────────────────────────────────────────────────────────────
+function handleMediaUpload(type, e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { showToast('File too large (max 5MB)', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const preview = document.getElementById('media_' + type + '_preview');
+    preview.innerHTML = '<img src="' + ev.target.result + '" alt="' + type + '" />';
+    let media = {};
+    try { media = JSON.parse(localStorage.getItem('nucleus_media') || '{}'); } catch(e) {}
+    media[type] = ev.target.result;
+    localStorage.setItem('nucleus_media', JSON.stringify(media));
+    showToast(type.charAt(0).toUpperCase() + type.slice(1) + ' uploaded!');
+  };
+  reader.readAsDataURL(file);
+}
+function saveMedia() {
+  showToast('Media saved! Changes will appear on the site.');
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+document.getElementById('postDate').value = new Date().toISOString().slice(0,10);
+renderSidebar();
+// Show homepage view by default
+showView('homepage');
+</script>
+</body>
+</html>

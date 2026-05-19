@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programs — Nucleus Consultant</title>
+  
+  <meta property="og:title" content="Nucleus Consultant" />
+  <meta property="og:description" content="We help young minds and growing businesses clarify purpose and turn dreams into reality." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .prog-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      padding: clamp(64px, 10vw, 140px) 0;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 980px) { .prog-block { grid-template-columns: 1fr; gap: 32px; } }
+    .prog-block:first-child { border-top: 0; }
+    .prog-block .visual {
+      aspect-ratio: 1;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      background: var(--warm-white);
+      border: 1px solid var(--line);
+    }
+    .prog-block .visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .prog-block.dark .visual { background: var(--green-deep); border-color: transparent; }
+    .prog-block h2 { max-width: 16ch; margin-bottom: 24px; }
+    .prog-block .meta-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      margin: 32px 0;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .prog-block .meta-row .label {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .prog-block .meta-row .value {
+      font-family: var(--serif); font-size: 22px;
+      font-variation-settings: "SOFT" 30;
+    }
+    .prog-block ul.checks {
+      list-style: none; padding: 0; margin: 24px 0;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .prog-block ul.checks li {
+      padding-left: 28px;
+      position: relative;
+      font-size: 15px;
+      color: var(--stone);
+      line-height: 1.55;
+    }
+    .prog-block ul.checks li::before {
+      content: "";
+      position: absolute; left: 0; top: 9px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(232,181,71,.18);
+    }
+
+    /* Program-specific visuals */
+    .v-extraordinary {
+      background: linear-gradient(135deg, var(--cream), #efe9d9);
+    }
+    .v-business { background: var(--green-deep); }
+    .v-business .grid-lines line { stroke: rgba(232,181,71,.3); stroke-width: 1; }
+    .v-sales { background: linear-gradient(135deg, #fef6e2, var(--cream)); }
+    .v-outbound { background: var(--gold); }
+  </style>
+</head>
+<body>
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <img loading="eager" src="assets/logo.png" alt="Nucleus Logo" />
+    </a>
+        <div class="nav-links">
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="programs.html">Programs</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="blog.html">Blog</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="nav-cta">Book consult</a>
+    </div>
+    <button class="nav-burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Current programs</p>
+      <h1 class="reveal" style="margin-top: 32px; max-width: 16ch; transition-delay: .1s;">
+        Four programs. <em class="gold-word">One nucleus.</em>
+      </h1>
+      <p class="lead reveal" style="margin-top: 32px; transition-delay: .2s; max-width: 60ch;">
+        Each program is a different door into the same practice — clarity of purpose, sharpness of execution, and the inner discipline that lets both compound.
+      </p>
+    </div>
+  </header>
+
+  <!-- BE EXTRAORDINARY -->
+  <section id="extraordinary" class="wrap">
+    <div class="prog-block">
+      <div>
+        <div class="visual v-extraordinary reveal">
+          <img loading="lazy" src="assets/prog_extraordinary.png" alt="Be Extraordinary Program" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Program 01 · For ages 14–22</p>
+        <h2 style="margin-top: 24px;">
+          Be <em class="gold-word">Extraordinary</em>
+        </h2>
+        <p class="lead muted" style="max-width: 50ch;">
+          A launch program for young people who suspect there&rsquo;s more to life than the script they&rsquo;ve been handed — and are willing to put in the work to find it.
+        </p>
+        <div class="meta-row">
+          <div><div class="label">Duration</div><div class="value">8 weeks</div></div>
+          <div><div class="label">Format</div><div class="value">Cohort + 1:1</div></div>
+          <div><div class="label">Pricing</div><div class="value italic gold-word">Guru Dakshina</div></div>
+          <div><div class="label">Next cohort</div><div class="value">Rolling intake</div></div>
+        </div>
+        <ul class="checks">
+          <li>Language for purpose — find your own words for what matters</li>
+          <li>Habits that hold under stress, not just in good moods</li>
+          <li>Career and education choices made from clarity, not fear</li>
+          <li>A community of peers who hold the same standard</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="margin-top: 24px;">
+          Apply for next cohort
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS EXCELLENCE -->
+  <section id="business" class="wrap">
+    <div class="prog-block dark">
+      <div class="reveal" style="order: 2;">
+        <p class="eyebrow">Program 02 · Founders & SMEs</p>
+        <h2 style="margin-top: 24px;">
+          Achieving <em class="gold-word">Business Excellence</em>
+        </h2>
+        <p class="lead muted" style="max-width: 50ch;">
+          A 12-month engagement that makes competition irrelevant. We build the strategy, the systems, and the team rituals that compound over years — not quarters.
+        </p>
+        <div class="meta-row">
+          <div><div class="label">Duration</div><div class="value">12 months</div></div>
+          <div><div class="label">Format</div><div class="value">Weekly + quarterly</div></div>
+          <div><div class="label">Outcome</div><div class="value">+30% avg. revenue</div></div>
+          <div><div class="label">For</div><div class="value">SMEs ₹5–500 Cr</div></div>
+        </div>
+        <ul class="checks">
+          <li>Strategic positioning — built on what only you can offer</li>
+          <li>Operating cadence — daily, weekly, monthly disciplines</li>
+          <li>Talent and leadership — the team that earns the strategy</li>
+          <li>Quarterly off-sites with the senior consultant team</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="margin-top: 24px;">
+          Schedule a discovery call
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <div style="order: 1;">
+        <div class="visual v-business reveal">
+          <img loading="lazy" src="assets/prog_business.png" alt="Business Excellence Program" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALES MASTERY -->
+  <section id="sales" class="wrap">
+    <div class="prog-block">
+      <div>
+        <div class="visual v-sales reveal">
+          <img loading="lazy" src="assets/prog_sales.png" alt="Sales Mastery Program" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Program 03 · Sales teams</p>
+        <h2 style="margin-top: 24px;">
+          Sales <em class="gold-word">Mastery</em>
+        </h2>
+        <p class="lead muted" style="max-width: 50ch;">
+          Business with spiritual vision. A sales motion grounded in real value, the right questions, and the discipline to ask for the close.
+        </p>
+        <div class="meta-row">
+          <div><div class="label">Duration</div><div class="value">6 weeks + coaching</div></div>
+          <div><div class="label">Format</div><div class="value">Live cohort</div></div>
+          <div><div class="label">Outcome</div><div class="value">Repeatable playbook</div></div>
+          <div><div class="label">For</div><div class="value">Sales teams</div></div>
+        </div>
+        <ul class="checks">
+          <li>Question frameworks that uncover real buyer needs</li>
+          <li>Objection handling without aggression or guilt</li>
+          <li>Pipeline rituals — the boring discipline that compounds</li>
+          <li>A playbook your team actually uses, not a binder on a shelf</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="margin-top: 24px;">
+          Enrol your team
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTBOUND -->
+  <section id="outbound" class="wrap">
+    <div class="prog-block">
+      <div class="reveal" style="order: 2;">
+        <p class="eyebrow">Program 04 · Leadership teams</p>
+        <h2 style="margin-top: 24px;">
+          <em class="gold-word">Outbound</em> training
+        </h2>
+        <p class="lead muted" style="max-width: 50ch;">
+          Leadership becomes obvious when learning is felt in the body, not lectured at the brain. Off-site immersions designed with deep play and sharp reflection.
+        </p>
+        <div class="meta-row">
+          <div><div class="label">Duration</div><div class="value">2–4 days</div></div>
+          <div><div class="label">Format</div><div class="value">Off-site retreat</div></div>
+          <div><div class="label">Outcome</div><div class="value">Trust + clarity</div></div>
+          <div><div class="label">For</div><div class="value">Exec teams</div></div>
+        </div>
+        <ul class="checks">
+          <li>Activities chosen for what they reveal, not what they entertain</li>
+          <li>Facilitated reflection that turns experience into language</li>
+          <li>Shared vocabulary the team carries home</li>
+          <li>An off-site you&rsquo;ll still talk about in five years</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="margin-top: 24px;">
+          Plan a team off-site
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <div style="order: 1;">
+        <div class="visual v-outbound reveal">
+          <img loading="lazy" src="assets/prog_outbound.png" alt="Outbound Training Program" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="background: var(--warm-white);">
+    <div class="wrap center">
+      <p class="eyebrow reveal">Not sure which?</p>
+      <h2 class="reveal" style="margin-top: 24px; max-width: 22ch; margin-left: auto; margin-right: auto;">
+        Send a note. We&rsquo;ll suggest what fits.
+      </h2>
+      <a href="contact.html" class="btn btn-primary reveal" style="margin-top: 40px; transition-delay: .1s;">
+        Talk to a consultant
+        <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+      <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer-watermark">NUCLEUS</div>
+    <div class="wrap" style="position:relative; z-index:10;">
+      <div class="footer-top">
+        <h2 class="footer-tagline">Transforming <em class="gold-word">inner light</em><br>into outer impact.</h2>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo"><img loading="eager" src="assets/logo.png" alt="Nucleus Logo" style="height:38px; filter:brightness(0) invert(1); opacity:0.9; margin-bottom: 24px;" /></a>
+          <p class="muted" style="max-width:28ch; font-size:14px; line-height:1.7;">We help young minds and growing businesses clarify purpose and turn dreams into reality.</p>
+        </div>
+                <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Programs</h5>
+          <ul>
+            <li><a href="programs.html">Be Extraordinary</a></li>
+            <li><a href="programs.html">Business Excellence</a></li>
+            <li><a href="programs.html">Sales Mastery</a></li>
+            <li><a href="programs.html">Outbound Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+918156076680" data-set="phone" style="opacity:0.9;">+91 8156 076 680</a></li>
+            <li><a href="mailto:hello@nucleusconsultant.in" data-set="email" style="opacity:0.9;">hello@nucleusconsultant.in</a></li>
+            <li class="muted" style="margin-top:16px; font-size:13px; line-height:1.6;" data-set="address">811 IFC, Opp. Fire Station<br>VIP Road, Vesu, Surat – 395007</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 NUCLEUS CONSULTANT. ALL RIGHTS RESERVED.</div>
+        <div>SURAT, INDIA · TRANSFORMING INNER LIGHT</div>
+      </div>
+    </div>
+  </footer>
+    
+  <script src="assets/site.js"></script>
+</body>
+</html>

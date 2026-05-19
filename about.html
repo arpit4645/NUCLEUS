@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Nucleus Consultant</title>
+  
+  <meta property="og:title" content="Nucleus Consultant" />
+  <meta property="og:description" content="We help young minds and growing businesses clarify purpose and turn dreams into reality." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .hero-about { padding: 200px 0 100px; position: relative; overflow: hidden; }
+    .hero-about .bg-rings {
+      position: absolute; right: -200px; top: 80px; width: 700px; height: 700px;
+      pointer-events: none;
+    }
+    .hero-about .bg-rings circle {
+      fill: none; stroke: var(--gold); stroke-opacity: .22;
+      transform-origin: center;
+    }
+    .hero-about .bg-rings circle:nth-child(1) { animation: ringPulse 8s ease-in-out infinite; }
+    .hero-about .bg-rings circle:nth-child(2) { animation: ringPulse 8s ease-in-out infinite .8s; }
+    .hero-about .bg-rings circle:nth-child(3) { animation: ringPulse 8s ease-in-out infinite 1.6s; }
+    .hero-about .bg-rings circle:nth-child(4) { animation: ringPulse 8s ease-in-out infinite 2.4s; }
+    @keyframes ringPulse {
+      0%,100% { stroke-opacity: .12; transform: scale(1); }
+      50% { stroke-opacity: .30; transform: scale(1.04); }
+    }
+
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+
+    .principle-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 14px; overflow: hidden;
+    }
+    @media (max-width: 880px) { .principle-grid { grid-template-columns: 1fr; } }
+    .principle {
+      background: var(--warm-white);
+      padding: 48px 36px;
+      min-height: 280px;
+      display: flex; flex-direction: column;
+      transition: background .35s;
+    }
+    .principle:hover { background: var(--warm-white); }
+    .principle .num {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+      color: var(--green); margin-bottom: 24px;
+    }
+    .principle h3 { margin-bottom: 16px; max-width: 14ch; }
+    .principle p { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 36ch; }
+
+    .timeline {
+      display: grid; grid-template-columns: 200px 1fr; gap: 48px;
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+    }
+    .timeline:last-child { border-bottom: 1px solid var(--line); }
+    .timeline .year {
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 80px);
+      line-height: 1; color: var(--green);
+      font-variation-settings: "SOFT" 30;
+    }
+    .timeline h3 { margin-bottom: 14px; max-width: 26ch; }
+    .timeline p { color: var(--muted); max-width: 56ch; line-height: 1.65; }
+    @media (max-width: 880px) {
+      .timeline { grid-template-columns: 1fr; gap: 16px; }
+      .timeline .year { font-size: 40px; }
+    }
+
+    .founder-card {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center;
+      background: var(--green-deep); color: var(--warm-white);
+      padding: clamp(40px, 6vw, 80px); border-radius: 24px;
+      position: relative; overflow: hidden;
+    }
+    .founder-card h2 { color: var(--cream); }
+    .founder-card .gold-word { color: var(--gold-primary); }
+    @media (max-width: 880px) { .founder-card { grid-template-columns: 1fr; } }
+    .founder-photo {
+      aspect-ratio: 4/5;
+      border-radius: 14px;
+      background: repeating-linear-gradient(135deg, rgba(247,244,237,.06) 0 12px, rgba(247,244,237,.10) 12px 24px);
+      border: 1px solid rgba(247,244,237,.18);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(247,244,237,.6);
+    }
+    .founder-card .deco {
+      position: absolute; right: -120px; bottom: -120px; width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,181,71,.18), transparent 65%);
+    }
+    .founder-card p { opacity: .82; font-size: 16px; line-height: 1.65; max-width: 48ch; margin-top: 20px; }
+    .founder-card .signoff {
+      font-family: var(--serif); font-style: italic; font-variation-settings: "SOFT" 100;
+      font-size: 28px; margin-top: 32px; color: var(--gold-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <img loading="eager" src="assets/logo.png" alt="Nucleus Logo" />
+    </a>
+        <div class="nav-links">
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="programs.html">Programs</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="blog.html">Blog</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="nav-cta">Book consult</a>
+    </div>
+    <button class="nav-burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <header class="hero-about">
+    <svg class="bg-rings" viewBox="0 0 700 700">
+      <circle cx="350" cy="350" r="120"/>
+      <circle cx="350" cy="350" r="200"/>
+      <circle cx="350" cy="350" r="280"/>
+      <circle cx="350" cy="350" r="340"/>
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow reveal">About Us</p>
+      <h1 class="reveal-left" style="margin-top: 32px; max-width: 16ch; transition-delay: .1s;">
+        We are not a consulting company.
+      </h1>
+      <p class="lead reveal-left" style="margin-top: 40px; transition-delay: .2s; max-width: 60ch; font-size: 32px; color: var(--gold-deep); font-style: italic;">
+        We are a transformation partner.
+      </p>
+    </div>
+  </header>
+
+  <!-- VISION & MISSION -->
+  <section class="section dark-section" style="background: var(--green-deep); color: var(--white);">
+    <div class="wrap">
+      <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center;">
+        <div class="reveal-scale img-zoom" data-parallax="0.05" style="border-radius: 20px; overflow: hidden;">
+          <img loading="lazy" src="assets/vision.png" alt="Vision India" style="width: 100%; object-fit: cover;" class="float-anim" />
+        </div>
+        <div>
+          <div class="reveal-left">
+            <p class="eyebrow" style="color: var(--gold-primary);">Our Vision</p>
+            <h2 style="color: var(--white); margin-top: 16px; font-size: 36px; line-height: 1.4;">
+              To become the company most known for changing the culture of India.
+            </h2>
+          </div>
+          <div class="reveal-left" style="margin-top: 64px; transition-delay: .1s;">
+            <p class="eyebrow" style="color: var(--gold-primary);">Our Mission</p>
+            <h2 style="color: var(--white); margin-top: 16px; font-size: 36px; line-height: 1.4;">
+              To create organizations that transform education, work, and family — and empower 1 crore youth to build Bharat.
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT MAKES US DIFFERENT -->
+  <section class="section" style="background: var(--warm-white);">
+    <div class="wrap" style="text-align: center;">
+      <p class="eyebrow reveal">The Nucleus Approach</p>
+      <h2 class="reveal" style="margin-top: 16px;">What Makes Us Different</h2>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px;">
+        <div class="reveal card-hover" style="background: var(--white); padding: 48px; border-radius: 20px; border: 1px solid var(--line);">
+          <h3 style="font-size: 24px; color: var(--muted); margin-bottom: 24px;">We don’t just:</h3>
+          <ul style="list-style: none; padding: 0; font-size: 20px; line-height: 2;">
+            <li style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 4px; flex-shrink: 0;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Build systems</li>
+            <li style="display: flex; gap: 12px; align-items: flex-start;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 4px; flex-shrink: 0;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Improve processes</li>
+          </ul>
+        </div>
+        <div class="reveal card-hover" style="transition-delay: .1s; background: var(--white); padding: 48px; border-radius: 20px; border: 1px solid var(--gold); box-shadow: 0 10px 30px rgba(232,181,71,0.1);">
+          <h3 style="font-size: 24px; color: var(--gold-deep); margin-bottom: 24px;">We:</h3>
+          <ul style="list-style: none; padding: 0; font-size: 20px; line-height: 2;">
+            <li style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 4px; flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg> Shift thinking</li>
+            <li style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 4px; flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg> Build ownership</li>
+            <li style="display: flex; gap: 12px; align-items: flex-start;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 4px; flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg> Create accountability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE BELIEF -->
+  <section class="section-tight" style="background: var(--warm-white);">
+    <div class="wrap" style="text-align: center; padding: 60px 0;">
+      <p class="eyebrow reveal">Our Core Belief</p>
+      <h2 class="reveal" style="margin-top: 24px; font-size: clamp(32px, 4vw, 48px); max-width: 24ch; margin-left: auto; margin-right: auto; line-height: 1.3;">
+        Either you manage your <em class="gold-word">culture</em>, or your culture will manage you.
+      </h2>
+    </div>
+  </section>
+
+  <!-- OUR VALUES -->
+  <section class="section dark-section" style="background: var(--green-deep); color: var(--white);">
+    <div class="wrap">
+      <p class="eyebrow reveal" style="text-align: center; color: var(--gold-primary);">Our DNA</p>
+      <h2 class="reveal" style="text-align: center; color: var(--white); margin-top: 16px; margin-bottom: 56px;">Our Values</h2>
+      
+      <div class="principle-grid" data-stagger="100" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+        <div class="principle card-hover" style="background: transparent; border: 1px solid rgba(255,255,255,0.1);">
+          <div class="num" style="color: var(--gold-primary);">V / 01</div>
+          <h3 style="color: var(--white);">Integrity</h3>
+        </div>
+        <div class="principle card-hover" style="background: transparent; border: 1px solid rgba(255,255,255,0.1);">
+          <div class="num" style="color: var(--gold-primary);">V / 02</div>
+          <h3 style="color: var(--white);">Devotion</h3>
+        </div>
+        <div class="principle card-hover" style="background: transparent; border: 1px solid rgba(255,255,255,0.1);">
+          <div class="num" style="color: var(--gold-primary);">V / 03</div>
+          <h3 style="color: var(--white);">Transformation</h3>
+        </div>
+        <div class="principle card-hover" style="background: transparent; border: 1px solid rgba(255,255,255,0.1);">
+          <div class="num" style="color: var(--gold-primary);">V / 04</div>
+          <h3 style="color: var(--white);">Learning & Sharing</h3>
+        </div>
+        <div class="principle card-hover" style="background: transparent; border: 1px solid rgba(255,255,255,0.1);">
+          <div class="num" style="color: var(--gold-primary);">V / 05</div>
+          <h3 style="color: var(--white);">Creating Own Path</h3>
+        </div>
+        <div class="principle card-hover" style="background: transparent; border: 1px solid rgba(255,255,255,0.1);">
+          <div class="num" style="color: var(--gold-primary);">V / 06</div>
+          <h3 style="color: var(--white);">Service</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM PHILOSOPHY -->
+  <section class="section" style="background: var(--warm-white);">
+    <div class="wrap">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+        <div class="reveal-left">
+          <p class="eyebrow">Inside Nucleus</p>
+          <h2 style="margin-top: 16px;">Our Team Philosophy</h2>
+          <ul style="margin-top: 40px; list-style: none; padding: 0; font-size: 20px; line-height: 2.2;">
+            <li><span style="color: var(--green); margin-right: 12px; font-weight: bold;">→</span> No micromanagement</li>
+            <li><span style="color: var(--green); margin-right: 12px; font-weight: bold;">→</span> High accountability</li>
+            <li><span style="color: var(--green); margin-right: 12px; font-weight: bold;">→</span> Freedom with responsibility</li>
+            <li><span style="color: var(--green); margin-right: 12px; font-weight: bold;">→</span> Growth mindset</li>
+          </ul>
+          <a href="careers.html" class="btn btn-primary reveal" style="margin-top: 40px;">
+            Join Our Team
+            <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="reveal-scale img-zoom" data-parallax="0.05" style="border-radius: 20px; overflow: hidden; border: 1px solid var(--line);">
+          <img loading="lazy" src="assets/team.png" alt="Team" style="width: 100%; object-fit: cover;" class="float-anim" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer-watermark">NUCLEUS</div>
+    <div class="wrap" style="position:relative; z-index:10;">
+      <div class="footer-top">
+        <h2 class="footer-tagline">Transforming <em class="gold-word">inner light</em><br>into outer impact.</h2>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo"><img loading="eager" src="assets/logo.png" alt="Nucleus Logo" style="height:38px; filter:brightness(0) invert(1); opacity:0.9; margin-bottom: 24px;" /></a>
+          <p class="muted" style="max-width:28ch; font-size:14px; line-height:1.7;">We help young minds and growing businesses clarify purpose and turn dreams into reality.</p>
+        </div>
+                <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Programs</h5>
+          <ul>
+            <li><a href="programs.html">Be Extraordinary</a></li>
+            <li><a href="programs.html">Business Excellence</a></li>
+            <li><a href="programs.html">Sales Mastery</a></li>
+            <li><a href="programs.html">Outbound Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+918156076680" data-set="phone" style="opacity:0.9;">+91 8156 076 680</a></li>
+            <li><a href="mailto:hello@nucleusconsultant.in" data-set="email" style="opacity:0.9;">hello@nucleusconsultant.in</a></li>
+            <li class="muted" style="margin-top:16px; font-size:13px; line-height:1.6;" data-set="address">811 IFC, Opp. Fire Station<br>VIP Road, Vesu, Surat – 395007</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 NUCLEUS CONSULTANT. ALL RIGHTS RESERVED.</div>
+        <div>SURAT, INDIA · TRANSFORMING INNER LIGHT</div>
+      </div>
+    </div>
+  </footer>
+    
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services — Nucleus Consultant</title>
+  
+  <meta property="og:title" content="Nucleus Consultant" />
+  <meta property="og:description" content="We help young minds and growing businesses clarify purpose and turn dreams into reality." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .service-row {
+      display: grid; grid-template-columns: 280px 1fr 280px;
+      gap: 48px; padding: 56px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+      transition: padding-left .4s, background .4s;
+    }
+    .service-row:hover { padding-left: 16px; }
+    .service-row:last-child { border-bottom: 1px solid var(--line); }
+    @media (max-width: 980px) {
+      .service-row { grid-template-columns: 1fr; gap: 24px; }
+    }
+    .service-num {
+      font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
+      color: var(--green);
+    }
+    .service-title h3 {
+      font-size: clamp(28px, 3.4vw, 48px);
+      max-width: 22ch;
+      margin-bottom: 20px;
+      transition: color .4s;
+    }
+    .service-row:hover .service-title h3 { color: var(--green); }
+    .service-title p { color: var(--muted); max-width: 60ch; line-height: 1.65; }
+    .service-meta { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+    .service-meta .label {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px;
+    }
+    .service-meta .value { font-size: 14px; color: var(--stone); }
+
+    .deliverables {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 14px; overflow: hidden;
+      margin-top: 80px;
+    }
+    @media (max-width: 880px) { .deliverables { grid-template-columns: 1fr; } }
+    .del {
+      background: var(--warm-white);
+      padding: 36px;
+      transition: background .3s;
+    }
+    .del:hover { background: var(--warm-white); }
+    .del .ic {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--green); color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 18px; margin-bottom: 20px;
+    }
+    .del h4 { margin-bottom: 10px; }
+    .del p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .compare {
+      margin-top: 48px;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .compare th, .compare td {
+      padding: 20px 24px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      vertical-align: top;
+    }
+    .compare th {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--muted); font-weight: 500;
+    }
+    .compare td:first-child {
+      font-family: var(--serif); font-size: 18px; color: var(--charcoal);
+    }
+    .compare tr:hover td { background: var(--warm-white); }
+  </style>
+</head>
+<body>
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <img loading="eager" src="assets/logo.png" alt="Nucleus Logo" />
+    </a>
+        <div class="nav-links">
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="programs.html">Programs</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="blog.html">Blog</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="nav-cta">Book consult</a>
+    </div>
+    <button class="nav-burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <header class="page-hero" style="position: relative; overflow: hidden;">
+    <div class="wrap" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2;">
+      <div>
+        <p class="eyebrow reveal">Transformation Areas</p>
+        <h1 class="reveal" style="margin-top: 32px; max-width: 20ch; line-height: 1.2;">
+          Business Growth Is Not One Problem.<br>
+          <em class="gold-word">It Is a System.</em>
+        </h1>
+        <p class="lead reveal" style="margin-top: 24px; color: var(--muted);">We break down your business into 7 distinct areas and systematically transform each one to create predictable, scalable growth.</p>
+      </div>
+      <div class="reveal-scale img-zoom" data-parallax="0.05" style="border-radius: 20px; overflow: hidden; border: 1px solid var(--line);">
+        <img loading="lazy" src="assets/transformation_areas.png" alt="Transformation Areas" style="width: 100%; object-fit: cover;" class="float-anim" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Service rows -->
+  <section class="section-tight" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="service-row reveal">
+        <div class="service-num" style="font-size: 24px; color: var(--gold-primary);">01</div>
+        <div class="service-title">
+          <h3>Leadership Transformation</h3>
+          <p style="font-size: 20px;">Build leaders who think, not react.</p>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-num" style="font-size: 24px; color: var(--gold-primary);">02</div>
+        <div class="service-title">
+          <h3>Culture & Accountability</h3>
+          <p style="font-size: 20px;">Create ownership-driven teams.</p>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-num" style="font-size: 24px; color: var(--gold-primary);">03</div>
+        <div class="service-title">
+          <h3>Sales System</h3>
+          <p style="font-size: 20px;">Predictable revenue, not random sales.</p>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-num" style="font-size: 24px; color: var(--gold-primary);">04</div>
+        <div class="service-title">
+          <h3>Marketing & Branding</h3>
+          <p style="font-size: 20px;">Positioning that attracts, not chases.</p>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-num" style="font-size: 24px; color: var(--gold-primary);">05</div>
+        <div class="service-title">
+          <h3>Operations & SOP</h3>
+          <p style="font-size: 20px;">From chaos → system-driven execution.</p>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-num" style="font-size: 24px; color: var(--gold-primary);">06</div>
+        <div class="service-title">
+          <h3>HR & People</h3>
+          <p style="font-size: 20px;">Right people, right mindset, right growth.</p>
+        </div>
+      </div>
+      
+      <div class="service-row reveal">
+        <div class="service-num" style="font-size: 24px; color: var(--gold-primary);">07</div>
+        <div class="service-title">
+          <h3>Finance Clarity</h3>
+          <p style="font-size: 20px;">Profit, cash flow, decision-making clarity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-tight dark-section" style="background: var(--green-deep); color: var(--white);">
+    <div class="wrap center">
+      <h2 class="reveal" style="max-width: 22ch; margin-left: auto; margin-right: auto; color: var(--white);">
+        Ready to fix the foundation?
+      </h2>
+      <a href="contact.html" class="btn btn-primary reveal" style="margin-top: 40px; transition-delay: .1s; background: var(--gold); color: var(--charcoal);">
+        Diagnose My Business
+        <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+      <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer-watermark">NUCLEUS</div>
+    <div class="wrap" style="position:relative; z-index:10;">
+      <div class="footer-top">
+        <h2 class="footer-tagline">Transforming <em class="gold-word">inner light</em><br>into outer impact.</h2>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo"><img loading="eager" src="assets/logo.png" alt="Nucleus Logo" style="height:38px; filter:brightness(0) invert(1); opacity:0.9; margin-bottom: 24px;" /></a>
+          <p class="muted" style="max-width:28ch; font-size:14px; line-height:1.7;">We help young minds and growing businesses clarify purpose and turn dreams into reality.</p>
+        </div>
+                <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Programs</h5>
+          <ul>
+            <li><a href="programs.html">Be Extraordinary</a></li>
+            <li><a href="programs.html">Business Excellence</a></li>
+            <li><a href="programs.html">Sales Mastery</a></li>
+            <li><a href="programs.html">Outbound Training</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+918156076680" data-set="phone" style="opacity:0.9;">+91 8156 076 680</a></li>
+            <li><a href="mailto:hello@nucleusconsultant.in" data-set="email" style="opacity:0.9;">hello@nucleusconsultant.in</a></li>
+            <li class="muted" style="margin-top:16px; font-size:13px; line-height:1.6;" data-set="address">811 IFC, Opp. Fire Station<br>VIP Road, Vesu, Surat – 395007</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 NUCLEUS CONSULTANT. ALL RIGHTS RESERVED.</div>
+        <div>SURAT, INDIA · TRANSFORMING INNER LIGHT</div>
+      </div>
+    </div>
+  </footer>
+    
+  <script src="assets/site.js"></script>
+</body>
+</html>
